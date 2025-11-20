@@ -1,0 +1,11 @@
+main : test.o  imageRGB.o main.o 
+gcc test.o imageRGB.o   main.o -o main
+
+test.o : test.c imageRGB.c
+gcc -c  test.c
+
+imageRGB.o: imageRGB.c test.c
+gcc -c  imageRGB.c
+
+main.o : main.c test.h imageRGB.h 
+gcc -c main.c 
